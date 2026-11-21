@@ -1,4 +1,87 @@
 <!doctype html>
 <html lang="zh-CN">
-<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#fff9f1"><meta name="description" content="打开抽屉，摆好小摊。抽屉配对20关、夜市出餐3关，来选出你更想再玩的一款。"><title>摸鱼小铺 · 两种小快乐</title><link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20x%3D%225%22%20y%3D%226%22%20width%3D%2254%22%20height%3D%2251%22%20rx%3D%2217%22%20fill%3D%22%2396cfb2%22%2F%3E%3Cpath%20d%3D%22M7%2028h50%22%20stroke%3D%22%236da98b%22%20stroke-width%3D%223%22%2F%3E%3Crect%20x%3D%2223%22%20y%3D%2216%22%20width%3D%2218%22%20height%3D%225%22%20rx%3D%222.5%22%20fill%3D%22%23ffe3b5%22%2F%3E%3Cg%20fill%3D%22%23526d54%22%3E%3Ccircle%20cx%3D%2223%22%20cy%3D%2239%22%20r%3D%222.5%22%2F%3E%3Ccircle%20cx%3D%2241%22%20cy%3D%2239%22%20r%3D%222.5%22%2F%3E%3C%2Fg%3E%3Cpath%20d%3D%22M28%2044q4%205%208%200%22%20fill%3D%22none%22%20stroke%3D%22%23526d54%22%20stroke-width%3D%222.5%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E"><link rel="stylesheet" href="style.css"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="assets/icons/icon-180.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="摸鱼小铺"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>.pocket-raid-link{display:flex;width:max-content;max-width:calc(100% - 28px);min-height:44px;align-items:center;gap:12px;margin:14px auto 0;padding:0 16px;border:1px solid #c6ddca;border-radius:999px;background:#e5f2e7;color:#274e3c;font-size:14px;font-weight:700;text-decoration:none}.pocket-raid-link:hover,.pocket-raid-link:focus-visible{background:#d6ecdc}.pocket-raid-link:focus-visible{outline:2px solid #274e3c;outline-offset:3px}</style></head>
-<body><header class="site-header"><a href="#" class="brand" aria-label="摸鱼小铺，返回首页"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 48 48"><defs><linearGradient id="brandMint" x2="0" y2="1"><stop stop-color="#b6e7d0"/><stop offset="1" stop-color="#7bbd9c"/></linearGradient></defs><rect x="4" y="6" width="39" height="35" rx="13" fill="url(#brandMint)" stroke="#daf8e6" stroke-width="2"/><path d="M7 22h33" stroke="#6ba888" stroke-width="2"/><rect x="18" y="14" width="12" height="4" rx="2" fill="#f9deb1"/><circle cx="17" cy="29" r="1.8" fill="#5c6e54"/><circle cx="31" cy="29" r="1.8" fill="#5c6e54"/><path d="M21 32q3 4 6 0" fill="none" stroke="#5c6e54" stroke-width="1.7" stroke-linecap="round"/><ellipse cx="12" cy="32" rx="3" ry="1.5" fill="#e9aaa0"/><ellipse cx="36" cy="32" rx="3" ry="1.5" fill="#e9aaa0"/></svg></span><span class="brand-copy">摸鱼<em>小铺</em><small>A POCKET OF JOY</small></span></a><nav><button class="icon-button offline-entry" data-action="offline-guide" aria-label="离线安装与分享" title="离线安装与分享"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 7V4a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h7a2 2 0 0 0 2-2v-3M9 18h3M18 6v8m-3-3 3 3 3-3"/></svg></button><button class="nav-feedback" data-action="report">试玩反馈 <span class="feedback-dot"></span></button><button class="icon-button" id="sound-toggle" aria-haspopup="dialog" data-action="audio-settings" aria-label="音乐与音效设置"></button></nav></header><a class="pocket-raid-link" href="harbor-raid.html">航战之港区奇袭 <span aria-hidden="true">→</span></a><main id="app"></main><footer class="site-footer"><span>一点秩序，一点快乐。</span><span>试玩版 v0.7 · 无广告 · 记录仅保存在本机</span></footer><dialog id="modal" aria-labelledby="modal-title"></dialog><div id="toast" class="toast" role="status" aria-live="polite"></div><script src="engine.js"></script><script src="icons.js"></script><script src="audio.js"></script><script src="offline.js"></script><script src="app.js"></script></body></html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#10141b">
+  <meta name="description" content="摸鱼小铺游戏厅：地道战、航战之港区奇袭、抽屉对对碰、夜市出餐员。无需下载，点开就玩。">
+  <meta property="og:title" content="摸鱼小铺 · 给自己一局的时间">
+  <meta property="og:description" content="守一座村庄，闯一片港区，或只是整理一个小抽屉。四款小游戏，点开就玩。">
+  <meta property="og:image" content="https://pocket.lenia.tech/assets/covers/didaozhan.jpg">
+  <meta property="og:url" content="https://pocket.lenia.tech/">
+  <meta property="og:type" content="website">
+  <title>摸鱼小铺 · 游戏厅</title>
+  <link rel="canonical" href="https://pocket.lenia.tech/">
+  <link rel="icon" href="assets/icons/icon-192.png">
+  <link rel="apple-touch-icon" href="assets/icons/icon-180.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="catalog.css">
+  <script src="catalog.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#games">跳到游戏列表</a>
+<div class="site-shell">
+  <header class="hall-header">
+    <a class="brand" href="./" aria-label="摸鱼小铺游戏厅首页">
+      <span class="brand-icon" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M9 9h14c3 0 5 3 6 11 1 5-3 6-5 3l-3-3H11l-3 3c-3 3-6 2-5-3C4 12 6 9 9 9Z" stroke="currentColor" stroke-width="2"/><path d="M10 12v6m-3-3h6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="22" cy="13" r="1.4" fill="currentColor"/><circle cx="25" cy="17" r="1.4" fill="currentColor"/></svg></span>
+      <span>摸鱼小铺<small>POCKET ARCADE</small></span>
+    </a>
+    <nav class="top-nav" aria-label="主导航"><a href="#games" aria-current="page">游戏厅</a><a href="#about">关于小铺</a></nav>
+    <span class="header-note">无需下载 · 点开就玩</span>
+  </header>
+
+  <main>
+    <section class="welcome" aria-labelledby="welcome-title">
+      <div><p class="eyebrow">暂时下线，快乐上线。</p><h1 id="welcome-title">给自己<span>一局的时间。</span></h1><p class="welcome-description">守一座村庄，闯一片港区，或只是整理一个小抽屉。</p></div>
+      <a class="resume-link" id="resume" href="didaozhan.html" hidden>继续上次游戏 <span id="resume-name"></span></a>
+    </section>
+
+    <section class="library" id="games" aria-labelledby="games-title">
+      <div class="collection-heading"><div><h2 id="games-title">挑一款，开玩。</h2><span class="game-count" id="game-count" aria-live="polite">全部 4 款</span></div>
+        <div class="filters" role="group" aria-label="筛选游戏类型">
+          <button type="button" class="active" data-filter="all" aria-pressed="true">全部</button>
+          <button type="button" data-filter="strategy" aria-pressed="false">策略塔防</button>
+          <button type="button" data-filter="action" aria-pressed="false">动作冒险</button>
+          <button type="button" data-filter="casual" aria-pressed="false">休闲益智</button>
+        </div>
+      </div>
+
+      <div class="games-grid">
+        <article class="game-card featured" data-category="strategy" data-game="didaozhan">
+          <img class="featured-art" src="assets/covers/didaozhan.jpg" alt="暮色中的高家庄，土墙、村舍与守村民兵" fetchpriority="high" width="900" height="1350">
+          <div class="featured-shade" aria-hidden="true"></div>
+          <div class="featured-copy">
+            <span class="featured-label"><span aria-hidden="true">✦</span> 本期推荐</span>
+            <p class="featured-genre">策略塔防 · 20 关战役</p>
+            <h3>地道战<span>保卫高家庄</span></h3>
+            <p class="game-description">把地道挖到敌人脚下。<br>设伏、布雷，用一座村庄的智慧守住粮仓。</p>
+            <div class="feature-tags"><span>地道布防</span><span>多路来敌</span><span>战役闯关</span></div>
+            <div class="featured-actions"><a class="play-button" href="didaozhan.html" data-track="didaozhan"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m6 3 11 7-11 7Z" fill="currentColor"/></svg>进入战役</a><span class="game-progress" data-progress="didaozhan">手机 / 电脑</span></div>
+          </div>
+          <span class="cover-caption" aria-hidden="true">一条地道，一道防线。</span>
+        </article>
+
+        <article class="game-card compact harbor" data-category="action" data-game="harbor">
+          <a class="card-art" href="harbor-raid.html" data-track="harbor" aria-label="开始航战之港区奇袭"><img src="assets/covers/harbor.svg" alt="夜色中的港区、集装箱和撤离艇" width="800" height="500" loading="lazy"><span class="art-badge">第一人称</span><span class="art-play" aria-hidden="true">▶</span></a>
+          <div class="card-copy"><p class="card-category">动作冒险</p><h3>航战之港区奇袭</h3><p class="game-description">潜入港区，切断三处中继。<br>在追兵赶来前，登船撤离。</p><div class="card-tags"><span>自由移动</span><span>潜入突围</span></div><div class="card-bottom"><span class="card-detail">触屏摇杆 / 键鼠</span><a class="small-play" href="harbor-raid.html" data-track="harbor" aria-label="开始港区奇袭">开始行动</a></div></div>
+        </article>
+
+        <article class="game-card compact drawer" data-category="casual" data-game="drawer">
+          <a class="card-art" href="play.html?game=drawer" data-track="drawer" aria-label="开始抽屉对对碰"><img src="assets/visuals/pocket-hero.png" alt="暖色桌面上摆着抽屉、文具与可爱的小物件" width="1536" height="1024" loading="lazy"><span class="art-badge">20 关挑战</span><span class="art-play" aria-hidden="true">▶</span></a>
+          <div class="card-copy"><p class="card-category">休闲益智</p><h3>抽屉对对碰</h3><p class="game-description">找一对相同的小物件。<br>让小杂乱，一点点变整齐。</p><div class="card-tags"><span>连线配对</span><span>没有倒计时</span></div><div class="card-bottom"><span class="card-detail" data-progress="drawer">20 关 · 慢慢整理</span><a class="small-play" href="play.html?game=drawer" data-track="drawer" aria-label="开始抽屉对对碰">打开抽屉</a></div></div>
+        </article>
+
+        <article class="game-card compact night" data-category="casual" data-game="night">
+          <a class="card-art" href="play.html?game=night" data-track="night" aria-label="开始夜市出餐员"><img src="assets/covers/night.svg" alt="暖灯下的夜市小摊，蒸笼、鲜虾和热气腾腾的饺子" width="800" height="500" loading="lazy"><span class="art-badge">3 关挑战</span><span class="art-play" aria-hidden="true">▶</span></a>
+          <div class="card-copy"><p class="card-category">休闲益智</p><h3>夜市出餐员</h3><p class="game-description">订单来了，别慌。<br>拿对食材，把小摊打理得井井有条。</p><div class="card-tags"><span>顺序规划</span><span>四格暂存</span></div><div class="card-bottom"><span class="card-detail" data-progress="night">3 关 · 热乎开摊</span><a class="small-play" href="play.html?game=night" data-track="night" aria-label="开始夜市出餐员">今晚开摊</a></div></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="about-strip" id="about" aria-label="关于小铺"><div class="about-copy"><span class="about-mark" aria-hidden="true">✳</span><div><h2>小小的游戏，刚刚好的快乐。</h2><p>这里是我的独立游戏小铺。新点子会慢慢上架，喜欢哪款就多玩一局。</p></div></div><div class="site-promises"><span>免费游玩</span><span>无需注册</span><span>进度留在本机</span></div></section>
+  </main>
+
+  <footer class="hall-footer"><span>摸鱼小铺 <span class="footer-slash">/</span> A POCKET OF JOY</span><span id="offline-state">手机、平板、电脑，都能来一局。</span><a href="https://github.com/solaceu-legal/pocket-playtest-20261104" target="_blank" rel="noopener noreferrer">在 GitHub 看看</a></footer>
+</div>
+</body>
+</html>
