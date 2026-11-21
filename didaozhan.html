@@ -2595,15 +2595,17 @@ function loadReportArt(){
   return reportArtPromise;
 }
 
+const gameShareURL='https://pocket.lenia.tech/didaozhan.html';
+
 function reportData(result){
   if(result){
     const {level,name,waves,total,hp,maxHp,kills,won,stars}=result;
     const title=won?(level===LEVELS.length?'高家庄守住了':'粮仓守住了'):'粮仓失守';
     return {
-      title,caption:'第 '+level+' 关 · '+name,stars,slug:'level-'+level,
+      title,caption:'第 '+level+' 关 · '+name,stars,slug:'level-'+level,url:gameShareURL,
       metrics:[['击退敌军',String(kills)],['粮仓耐久',hp+' / '+maxHp],['守住波次',waves+' / '+total]],
       copy:'《地道战 · 保卫高家庄》｜第 '+level+' 关 '+name+'｜'+title+
-        (won?' · '+stars+' 星':'')+' · 击退 '+kills+' 名敌军。 #地道战小游戏'
+        (won?' · '+stars+' 星':'')+' · 击退 '+kills+' 名敌军。 #地道战小游戏\n'+gameShareURL
     };
   }
   const ratings=Object.values(save.stars);
@@ -2611,9 +2613,9 @@ function reportData(result){
   const stars=ratings.reduce((total,score)=>total+score,0);
   const done=cleared===LEVELS.length;
   return {
-    title:done?'战役全通':'战役进度',caption:'高家庄战报',slug:'campaign',progress:cleared/LEVELS.length,
+    title:done?'战役全通':'战役进度',caption:'高家庄战报',slug:'campaign',progress:cleared/LEVELS.length,url:gameShareURL,
     metrics:[['已通关',cleared+' / '+LEVELS.length],['累计星数',stars+' / '+LEVELS.length*3],['已解锁','第 '+(save.unlocked+1)+' 关']],
-    copy:'《地道战 · 保卫高家庄》｜已守住 '+cleared+' / '+LEVELS.length+' 关，获得 '+stars+' 星。 #地道战小游戏'
+    copy:'《地道战 · 保卫高家庄》｜已守住 '+cleared+' / '+LEVELS.length+' 关，获得 '+stars+' 星。 #地道战小游戏\n'+gameShareURL
   };
 }
 
@@ -2670,6 +2672,8 @@ function paintReport(g,model,art){
     g.fillStyle=quiet;g.font='600 31px '+sans;g.fillText(label,x,1205);
     g.fillStyle=paper;g.font='800 58px '+sans;g.fillText(value,x,1291,275);
   });
+  g.fillStyle=quiet;g.font='500 27px '+sans;g.textAlign='center';
+  g.fillText(model.url,width/2,1395,width-100);
 }
 
 function returnFromReport(){
@@ -2717,7 +2721,7 @@ async function openReport(fromResult){
     status.textContent='手机上也可长按图片保存。';
     try{if(typeof File==='function'&&navigator.share&&navigator.canShare){
       const file=new File([blob],report.filename,{type:'image/png'});
-      const payload={files:[file],title:'地道战 · '+model.title};
+      const payload={files:[file],title:'地道战 · '+model.title,text:model.copy,url:model.url};
       if(navigator.canShare(payload)){report.payload=payload;$('#share-send').hidden=false;}
     }}catch{/* Saving and copying remain available without native sharing. */}
   }catch{
